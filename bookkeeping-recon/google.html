@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Google sign-in - Bookkeeping Recon</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.5;color:#222}a.btn,button{display:inline-block;font-size:18px;padding:10px 20px;margin:4px 8px 4px 0;border-radius:6px;border:1px solid #1a73e8;background:#1a73e8;color:#fff;text-decoration:none;cursor:pointer}button{background:#fff;color:#1a73e8}input{width:100%;font-size:16px;padding:6px;font-family:ui-monospace,monospace}</style></head><body>
+<h1>Google sign-in for the QuickBooks review</h1>
+<p>Do this while PowerShell shows <b>"Open this short link in your browser"</b> (the ssh window with the tunnel must stay open).</p>
+<p><a class="btn" href="http://localhost:8080/start">Sign in with Google</a>
+<button onclick="var t=document.getElementById('u');t.select();navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy link</button></p>
+<p><input id="u" readonly value="http://localhost:8080/start"></p>
+<p>Sign in with the Google account that has the <b>rkk</b> folder. If Google says the app isn't verified, click <b>Advanced</b>, then <b>Go to ... (unsafe)</b>. When the page says "All done", go back to PowerShell.</p>
+<p>This page sends nothing anywhere. The link only works on the computer with the ssh tunnel open.</p>
+<p><a href="index.html">Bookkeeping Recon</a> · <a href="privacy.html">Privacy policy</a></p></body></html>
