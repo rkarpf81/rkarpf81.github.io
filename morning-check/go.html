@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morning check-in</title></head>
+<body style="font-family:Arial,sans-serif;padding:24px">
+<p id="msg">Opening the form...</p>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var f = p.get("f") || "", e = p.get("e") || "", n = p.get("n") || "";
+  if (!/^[\w-]{20,80}$/.test(f) || !/^\d{1,12}$/.test(e)) {
+    document.getElementById("msg").textContent = "This link is missing its form details.";
+    return;
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(n)) {          // bookmark: no date -> last night (yesterday)
+    var d = new Date(); d.setDate(d.getDate() - 1);
+    n = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  var url = "https://docs.google.com/forms/d/e/" + f + "/viewform?usp=pp_url&entry." + e + "=" + n;
+  var a = document.createElement("a"); a.href = url; a.textContent = "Open the form";
+  document.getElementById("msg").textContent = "Opening the form... ";
+  document.getElementById("msg").appendChild(a);
+  location.replace(url);
+})();
+</script>
+</body></html>
