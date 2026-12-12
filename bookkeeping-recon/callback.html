@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Connected - Bookkeeping Recon</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.5;color:#222}textarea{width:100%;height:110px;font-family:ui-monospace,monospace}button{font-size:16px;padding:8px 16px}</style></head><body>
+<h1>Almost done</h1>
+<p id="msg">Copy the address below and paste it into the server window where <code>--auth-qbo</code> is waiting, then press Enter.</p>
+<textarea id="u" readonly></textarea>
+<p><button onclick="var t=document.getElementById('u');t.select();navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy</button></p>
+<p>This page runs only in your browser. It sends the address nowhere. The code in it works once and expires in a few minutes.</p>
+<script>
+var u=document.getElementById('u');u.value=location.href;
+if(!/[?&]code=/.test(location.search)){document.getElementById('msg').textContent='There is no sign-in code in this address. If you got here after approving in QuickBooks, start again with --auth-qbo on the server.';}
+</script>
+<p><a href="index.html">Bookkeeping Recon</a> · <a href="eula.html">License agreement</a> · <a href="privacy.html">Privacy policy</a></p></body></html>
